@@ -1079,7 +1079,8 @@ async function main() {
   try {
     port = await listen(requestedPort);
   } catch (err) {
-    if (err.code === "EADDRINUSE" && !process.env.ASSIST_PORT && !process.env.PORT) {
+    if (err.code === "EADDRINUSE") {
+      console.log(`Port ${requestedPort} is already in use; falling back to an available port.`);
       port = await listen(0);
     } else {
       throw err;
