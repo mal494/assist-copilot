@@ -1,0 +1,14 @@
+{
+  "name": "assist-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-assisted local workspace for starting projects, watching deployments, reading logs, and getting coding help.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

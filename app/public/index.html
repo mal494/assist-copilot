@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Assist — Project Copilot</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">◈</div>
+      <div>
+        <h1>Assist</h1>
+        <p class="subtitle">Project copilot for starts, deployments, logs, and coding help</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="serverStatus" class="pill pill-muted">connecting…</span>
+      <button id="scanBtn" class="btn">Scan projects</button>
+      <button id="addProjectBtn" class="btn">Add project</button>
+      <button id="settingsBtn" class="btn">Settings</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="projects">Projects</button>
+    <button class="tab" data-tab="runs">Runs &amp; Logs</button>
+    <button class="tab" data-tab="assistant">Assistant</button>
+  </nav>
+
+  <main>
+    <section id="tab-overview" class="tab-page active">
+      <div class="grid stats" id="statsGrid"></div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Environment</h2>
+        </div>
+        <div id="envInfo" class="env-info"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Recent runs</h2>
+          <button class="btn small" id="refreshRunsBtn">Refresh</button>
+        </div>
+        <div id="recentRuns" class="run-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-projects" class="tab-page">
+      <div class="toolbar">
+        <input id="projectFilter" class="input" placeholder="Filter projects…" />
+        <span id="projectCount" class="muted"></span>
+      </div>
+      <div id="projectList" class="project-list"></div>
+    </section>
+
+    <section id="tab-runs" class="tab-page">
+      <div class="split">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Runs</h2>
+            <button class="btn small" id="refreshAllRunsBtn">Refresh</button>
+          </div>
+          <div id="allRuns" class="run-list"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Logs</h2>
+            <div>
+              <button class="btn small" id="refreshLogsBtn">Refresh</button>
+              <button class="btn small danger" id="stopRunBtn">Stop</button>
+            </div>
+          </div>
+          <div id="logMeta" class="muted log-meta">Select a run to view logs.</div>
+          <pre id="logView" class="log-view">No logs loaded.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-assistant" class="tab-page">
+      <div class="assistant-wrap">
+        <div class="panel chat-panel">
+          <div class="panel-head">
+            <h2>Assistant</h2>
+            <span id="aiStatus" class="pill pill-muted">local mode</span>
+          </div>
+          <div id="chatLog" class="chat-log"></div>
+          <div class="chat-input-row">
+            <input id="chatInput" class="input" placeholder="Ask for help or say: start <project>, status, logs <project>…" />
+            <button id="chatSendBtn" class="btn primary">Send</button>
+          </div>
+          <div class="chat-suggestions" id="chatSuggestions"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Context</h2></div>
+          <div id="assistantContext" class="muted small"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" id="modalBox"></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
